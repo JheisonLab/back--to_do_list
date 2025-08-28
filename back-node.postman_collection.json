@@ -1,0 +1,196 @@
+{
+	"info": {
+		"_postman_id": "6900f25c-88ac-41df-b4af-2533198c7e6a",
+		"name": "back-node",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "45256502"
+	},
+	"item": [
+		{
+			"name": "task",
+			"item": [
+				{
+					"name": "Registrar tarea",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"description\": \"Tarea de ejemplo\",\r\n    \"state\": \"pendiente\",\r\n    \"active\": true,\r\n    \"userId\": \"ac1d98b6-8514-4bc1-adb4-75653ff44ced\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/task/create"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener todas las tareas",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"descripcion\": \"Tarea de ejemplo\",\r\n    \"estado\": \"pendiente\",\r\n    \"activa\": true,\r\n    \"userId\": 1\r\n}"
+						},
+						"url": "http://localhost:3000/task/getAll"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener tareas por id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"descripcion\": \"Tarea de ejemplo\",\r\n    \"estado\": \"pendiente\",\r\n    \"activa\": true,\r\n    \"userId\": 1\r\n}"
+						},
+						"url": "http://localhost:3000/task/getById/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener tareas por userId",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"descripcion\": \"Tarea de ejemplo\",\r\n    \"estado\": \"pendiente\",\r\n    \"activa\": true,\r\n    \"userId\": 1\r\n}"
+						},
+						"url": "http://localhost:3000/task/getByUserId/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar estado",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"descripcion\": \"Tarea de ejemplo\",\r\n    \"estado\": \"pendiente\",\r\n    \"activa\": true,\r\n    \"userId\": 1\r\n}"
+						},
+						"url": "http://localhost:3000/task/updateActiva/1/false"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar estado de \"Activo o Inactivo\"",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": "http://localhost:3000/task/updateActiva/1/false"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar descripcion",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"descripcion\": \"Nueva descripcion para la nueva tarea\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/task/updateDescripcion/1"
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar tarea",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:3000/task/delete/1"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "Registrar usuario",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Jheison\",\r\n    \"email\": \"jmorelosmorales@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/user/create"
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar usuario",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "http://localhost:3000/user/delete/c9741265-16bf-4e73-85b8-d2098465d077"
+					},
+					"response": []
+				},
+				{
+					"name": "Login de usuario",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"jmorelosmorales@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "http://localhost:3000/user/login"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar usuario",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"jmorelosmorales@gmail.com\",\r\n    \"password\": \"123456\"\r\n}"
+						},
+						"url": "http://localhost:3000/user/update/"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
